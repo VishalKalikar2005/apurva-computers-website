@@ -282,13 +282,6 @@ export const FAQS: FaqItem[] = [
 
 export const CUSTOMER_REVIEWS: CustomerReview[] = [
   {
-    id: "review-rajeev-sharma",
-    name: "Rajeev Sharma",
-    highlight: "Review Summary",
-    quote:
-      "The original review text was incomplete and is not available to quote fully.",
-  },
-  {
     id: "review-swapneel-more",
     name: "Swapneel More",
     highlight: "Motherboard Power IC Repair",
