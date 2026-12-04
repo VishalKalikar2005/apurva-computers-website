@@ -60,20 +60,34 @@ export async function submitAppointmentToAppsScript(
     );
   }
 
-  const response = await fetch(scriptUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      ...input,
-      secret: sharedSecret,
-      businessEmail: getBusinessNotificationEmail(),
-    }),
-    redirect: "follow",
-    cache: "no-store",
-    signal: AbortSignal.timeout(20_000),
-  });
+  let response: Response;
+  try {
+    response = await fetch(scriptUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ...input,
+        secret: sharedSecret,
+        businessEmail: getBusinessNotificationEmail(),
+      }),
+      redirect: "follow",
+      cache: "no-store",
+      signal: AbortSignal.timeout(20_000),
+    });
+  } catch (error) {
+    console.error(
+      "[ACL Apps Script Network Error]",
+      error instanceof Error ? error.name : "UNKNOWN"
+    );
+    return {
+      success: false,
+      code: "APPS_SCRIPT_NETWORK_ERROR",
+      error:
+        "Could not reach the Google Apps Script web app. Confirm the deployed /exec URL is correct and publicly accessible.",
+    };
+  }
 
   if (!response.ok) {
     return {

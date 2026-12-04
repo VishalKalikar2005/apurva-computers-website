@@ -167,7 +167,12 @@ export async function POST(request: Request) {
               ? scriptResult.error
               : scriptResult.code === "UNAUTHORIZED"
                 ? "Appointment service authorization is temporarily unavailable because the server and Google Apps Script secret do not match. Please call +91 9822921164."
-                : GENERIC_ERROR_MESSAGE,
+                : scriptResult.code === "APPS_SCRIPT_NETWORK_ERROR" ||
+                    scriptResult.code === "APPS_SCRIPT_HTTP_ERROR" ||
+                    scriptResult.code === "INVALID_GATEWAY_RESPONSE" ||
+                    scriptResult.code === "SCRIPT_NOT_CONFIGURED"
+                  ? scriptResult.error
+                  : GENERIC_ERROR_MESSAGE,
           fieldErrors: scriptResult.fieldErrors,
         },
         { status: scriptResult.code === "VALIDATION_ERROR" ? 400 : 502 }
